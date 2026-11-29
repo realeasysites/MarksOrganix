@@ -1,0 +1,19 @@
+{
+  "name": "marks-organix",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Marks Organix (Kittery, ME) — patient site with new-patient signup, order-ahead pickup requests and a password-only owner dashboard. Built by Real Easy Sites.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": "20.x"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.7.0",
+    "express": "^4.21.2",
+    "nodemailer": "^6.9.16"
+  }
+}
