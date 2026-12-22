@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/demo-mode.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dashboard login | Marks Organix</title>
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="stylesheet" href="/admin/assets/admin.css">
+</head>
+<body class="login-body">
+  <form class="login" method="post" action="/admin/login">
+    <img src="/img/logo-400.png" alt="Marks Organix" width="96" height="96">
+    <h1>Shop dashboard</h1>
+    <p class="err" id="err" hidden></p>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" autofocus required>
+    <button type="submit">Sign in</button>
+  </form>
+  <script>
+    const e = new URLSearchParams(location.search).get('e');
+    const el = document.getElementById('err');
+    if (e === '1') { el.textContent = "That password didn't work."; el.hidden = false; }
+    if (e === 'off') { el.textContent = 'The dashboard password has not been set yet (ADMIN_PASSWORD).'; el.hidden = false; }
+  </script>
+</body>
+</html>
