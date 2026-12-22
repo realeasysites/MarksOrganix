@@ -39,6 +39,24 @@
     $$('a', mnav).forEach((a) => a.addEventListener('click', () => { mnav.hidden = true; toggle.setAttribute('aria-expanded', 'false'); }));
   }
 
+  // Soil background follows the scroll: top of the page shows the straw and roots,
+  // the bottom of the page shows the deep soil.
+  const soil = $('.soil-bg img');
+  if (soil) {
+    let ticking = false;
+    const place = () => {
+      ticking = false;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      const range = Math.max(0, soil.offsetHeight - window.innerHeight);
+      soil.style.transform = 'translate3d(0,' + (-range * p).toFixed(1) + 'px,0)';
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(place); } }, { passive: true });
+    window.addEventListener('resize', place);
+    soil.addEventListener('load', place);
+    place();
+  }
+
   // Reveal on scroll
   const reveals = $$('.reveal');
   if ('IntersectionObserver' in window) {
