@@ -63,6 +63,14 @@ p { margin: 0 0 1em; }
 .btn-ink { background: var(--ink); color: var(--paper); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
 
+/* Living-soil background: a tall soil profile that moves with the scroll (straw and roots up top, worms and perlite further down) */
+.soil-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--soil); }
+.soil-bg img { position: absolute; left: 0; top: 0; width: 100%; height: auto; will-change: transform; }
+.soil-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 17, 13, .55) 0%, rgba(20, 17, 13, .72) 40%, rgba(20, 17, 13, .78) 100%); }
+.rail { background: rgba(29, 25, 19, .9) !important; }
+.form-card { background: rgba(29, 25, 19, .94); }
+.paper .form-card { background: #fbf7ee; }
+
 /* Site banner + header */
 .site-banner { background: var(--lobster); color: #fff; text-align: center; font-weight: 600; font-size: .95rem; padding: 9px 16px; }
 .site-banner[hidden] { display: none; }
